@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pass Out Student Management & Career Aid - Faculty of Arts</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo 2 (1).png">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  <style>
+    /* Base Styles */
+    body, html {
+      background-color: #b4b4b4;
+      color: #212529;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Sections */
+    .section, section {
+      padding: 60px 0;
+      background-color: #af9797;
+    }
+    
+    section:nth-child(odd) {
+      background-color: #f8f9fa;
+    }
+
+    /* Cards */
+    .card {
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    /* Links */
+    a {
+      color: #0056b3;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: #003d7a;
+      text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.375rem;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: #0056b3;
+      border-color: #0056b3;
+    }
+
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: #004494;
+      border-color: #003d7a;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-primary {
+      color: #0056b3;
+      border-color: #0056b3;
+    }
+
+    .btn-outline-primary:hover, .btn-outline-primary:focus {
+      background-color: #0056b3;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Form elements */
+    .form-control, .form-select {
+      background-color: #fff;
+      border: 1px solid #ced4da;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #86b7fe;
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    /* Tables */
+    .table {
+      background-color: #fff;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(0, 0, 0, 0.075);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 2rem 0;
+    }
+
+    footer a {
+      color: #fff;
+    }
+
+    footer a:hover {
+      color: #e9ecef;
+      text-decoration: underline;
+    }
+
+    /* Event Cards Hover Effect */
+    #events .event-card:hover {
+      padding: 0;
+      background: #f2f2f2;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    /* Login Buttons Styling */
+    .btn-login {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-login:active {
+      transform: translateY(1px);
+    }
+    
+    .btn-login i {
+      transition: transform 0.3s ease;
+    }
+    
+    .btn-login:hover i {
+      transform: scale(1.1);
+    }
+    
+    /* Navigation Styling */
+    .navbar {
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1030;
+    }
+    
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      padding: 0.8rem 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: #ff6600;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 70%;
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-toggler {
+      border-color: rgba(255, 255, 255, 0.5);
+      margin: 0 auto;
+      display: block;
+    }
+    
+    .navbar-toggler-icon {
+      background-image: url("https://www.jfn.ac.lk/wp-content/uploads/2024/10/New-Entrance-5-scaled.jpg");
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://www.jfn.ac.lk/wp-content/uploads/Front-View-UOJ-1090x400.jpg ") center/cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero h1 {font-size: 42px; margin-bottom: 20px;}
+    .hero p {max-width: 800px; margin: 20px auto; font-size: 18px;}
+    .cta button {
+      background-color: #ff6600; color: white; border: none;
+      padding: 12px 20px; margin: 10px; border-radius: 5px;
+      cursor: pointer; font-size: 16px; transition: background-color 0.3s;
+    }
+    .cta button:hover {background: #e55a00;}
+
+    /* Section Base */
+    .section {
+      padding: 70px 20px;
+      background: white;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .section h2 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 20px;
+      font-size: 32px;
+    }
+    .section p {text-align: center; max-width: 900px; margin: auto; font-size: 16px; line-height: 1.6;}
+
+    /* Features */
+    .features {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 20px; margin-top: 40px;
+    }
+    .feature {
+      background-color: #e6f2ff; border-radius: 8px;
+      padding: 20px; width: 280px; text-align: center;
+      transition: 0.3s;
+    }
+    .feature:hover {transform: translateY(-5px); box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+    .feature i {font-size: 48px; color: #005599; margin-bottom: 15px;}
+    .feature h3 {color: #003366; margin-bottom: 10px;}
+
+    /* Events Timeline */
+    .timeline {max-width: 800px; margin: auto; list-style: none; padding: 0;}
+    .timeline li {
+      background: #e6f2ff; margin: 15px 0; padding: 15px;
+      border-left: 5px solid #005599; border-radius: 0 8px 8px 0;
+    }
+    .timeline li h4 {color: #003366; margin-bottom: 5px;}
+    .timeline li .date {color: #666; font-size: 14px; margin-bottom: 10px;}
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 60px 0 30px;
+      justify-content: center;
+    }
+    /* Success Stats */
+    .success-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    
+    .stat-number {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .stat-description {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+    
+    .testimonial {
+      background: #f9f9f9; 
+      padding: 20px; 
+      width: 100%;
+      max-width: 350px;
+      border-radius: 8px; 
+      text-align: center; 
+      font-style: italic;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 0 auto;
+    }
+    .testimonial .author {font-weight: bold; margin-top: 15px; font-style: normal; color: #003366;}
+
+    /* Alumni Spotlight */
+    .spotlight {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 20px; margin-top: 40px;
+    }
+    .alumni-card {
+      background: #fff8f0; padding: 20px; border-radius: 8px;
+      width: 280px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .alumni-card img {width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px;}
+    .alumni-card h4 {color: #003366; margin-bottom: 5px;}
+    .alumni-card .position {color: #666; font-size: 14px; margin-bottom: 10px;}
+
+    /* Gallery */
+    .gallery {display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 30px;}
+    .gallery img {width: 100%; height: 200px; object-fit: cover; border-radius: 8px; transition: transform 0.3s;}
+    .gallery img:hover {transform: scale(1.05);}
+
+    /* Video */
+    .video {text-align: center;}
+    .video iframe {width: 80%; max-width: 800px; height: 400px; border-radius: 8px;}
+
+    /* News */
+    .news {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;}
+    .news-item {
+      background: #f9f9f9; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.3s;
+    }
+    .news-item:hover {transform: translateY(-3px);}
+    .news-item h4 {color: #003366; margin-bottom: 10px;}
+    .news-item .date {color: #666; font-size: 12px; margin-bottom: 10px;}
+    .news-item p {font-size: 14px; line-height: 1.5;}
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px; margin: 40px auto; background: #f9f9f9;
+      padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .form-group {margin-bottom: 20px;}
+    .form-group label {display: block; margin-bottom: 5px; color: #003366; font-weight: bold;}
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+      font-size: 14px; box-sizing: border-box;
+    }
+    .form-group textarea {height: 100px; resize: vertical;}
+    .submit-btn {
+      background-color: #005599; color: white; border: none;
+      padding: 12px 30px; border-radius: 5px; cursor: pointer;
+      font-size: 16px; transition: background-color 0.3s;
+    }
+    .submit-btn:hover {background-color: #003f66;}
+
+    /* Footer */
+    footer {
+      background-color: #003366; color: white; padding: 40px 20px;
+      text-align: center; margin-top: 40px;
+    }
+    .footer-content {display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-bottom: 20px;}
+    .footer-section h4 {margin-bottom: 15px; color: #ff6600;}
+    .footer-section p, .footer-section a {color: #ccc; text-decoration: none; line-height: 1.6;}
+    .footer-section a:hover {color: white;}
+    .social-links {margin-top: 20px;}
+    .social-links a {color: #ccc; font-size: 24px; margin: 0 10px; transition: color 0.3s;}
+    .social-links a:hover {color: #ff6600;}
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {font-size: 32px;}
+      .hero p {font-size: 16px;}
+      nav {flex-direction: column;}
+      .video iframe {width: 95%; height: 250px;}
+      .footer-content {flex-direction: column; text-align: center;}
+    }
+	
+	.welcome{
+		text-decoration:none;
+		
+		color:white;
+		padding: 10px 12px;
+		background: #e55a00;
+		margin: 20px 0;
+		border-radius: 8px;
+		box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+		
+
+	
+	}
+	
+	.welcome2{
+		text-decoration:none;
+		
+		color:white;
+		padding: 10px 12px;
+		background: #e55a00;
+		margin: 20px 0;
+		border-radius: 8px;
+		box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+		text-align:center;
+		margin:20px 0;
+	}
+	
+	
+	
+	
+	
+  </style>
+</head>
+<body>
+  <header style="background-color: #003366; color: white; padding: 30px 20px; text-align: center;">
+    <div class="header">
+      <div>
+        <img src="https://i.ibb.co/mr3w3KqB/logo-2-1.png" alt="Faculty of Arts Logo">
+      </div>
+      <div>
+        <h1 style="margin: 0; font-size: 1.8rem; line-height: 1.3;">Past Out Student Management System</h1>
+        <p style="margin: 10px 0 0; font-size: 1.2rem; opacity: 0.9;">Career Aid Platform for Faculty of Arts</p>
+      </div>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 1.1rem; font-weight: 500; color: #ffcc00;">Empowering Graduates for Success</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background-color: #005599;">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#events">Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#testimonials">Testimonials</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#alumni">Alumni</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#news">News</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+        <!-- Login Buttons -->
+        <div class="d-flex gap-3 ms-auto">
+          <a href="admin-login.html" class="btn btn-outline-light btn-login" style="border-radius: 25px; padding: 8px 20px; font-weight: 500; border-width: 2px; white-space: nowrap;">
+            <i class="fas fa-user-shield me-2"></i>Admin Login
+          </a>
+          <a href="student-portal.html" class="btn btn-warning btn-login" style="border-radius: 25px; padding: 8px 20px; font-weight: 600; color: #fff; background: linear-gradient(45deg, #ff9800, #f57c00); border: none; box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3); white-space: nowrap;">
+            <i class="fas fa-graduation-cap me-2"></i> Portal Login
+          </a>
+        </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <h1>Welcome to Your Future</h1>
+    <p>Connecting Faculty of Arts graduates with career opportunities, professional development, and lifelong learning. Join our community of successful alumni and take the next step in your career journey.</p>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Our Program</h2>
+    <p>Our Pass Out Student Management & Career Aid program is dedicated to supporting Faculty of Arts graduates in their transition from academia to professional careers. We provide comprehensive career guidance, networking opportunities, and ongoing support to ensure our graduates thrive in their chosen fields.</p>
+    
+    <div class="features" style="margin-top: 40px;">
+      <div class="feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Proven Success</h3>
+        <p>Over 2,500 graduates successfully placed in meaningful careers across diverse industries since 2015.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-award"></i>
+        <h3>Industry Recognition</h3>
+        <p>Recognized as "Best Career Support Program" by the National Arts Education Association for three consecutive years.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-globe"></i>
+        <h3>Global Network</h3>
+        <p>Connect with alumni and opportunities across 45 countries through our international partnership network.</p>
+      </div>
+    </div>
+
+	 <div style="margin-top: 50px; text-align: center;">
+      <h3 style="color: #003366; margin-bottom: 20px;">Our Vission</h3>
+      <p style="max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+        To create a dynamic and supportive digital platform that connects past students of the Faculty of Arts, empowering them with career guidance, lifelong learning opportunities, and a strong alumni network for professional and personal growth.
+      </p>
+    </div>
+    <div style="margin-top: 50px; text-align: center;">
+      <h3 style="color: #003366; margin-bottom: 20px;">Our Mission</h3>
+      <p style="max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.8;">
+        To bridge the gap between academic excellence and professional success by providing comprehensive career support, 
+        fostering meaningful connections, and empowering Faculty of Arts graduates to make impactful contributions to society 
+        while achieving their personal and professional aspirations.
+      </p>
+    </div>
+	
+	
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-users"></i>
+        <h3>Alumni Database Management System</h3>
+        <p>Maintain and access a centralized alumni database with accurate profiles for easy networking and collaboration.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Career Path Tracking</h3>
+        <p>Track alumni career growth and milestones to inspire and guide current students.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-briefcase"></i>
+        <h3>Job Opportunity Listing</h3>
+        <p>Discover and share the latest job openings directly through the platform.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-book-open"></i>
+        <h3>Skill Development Resources</h3>
+        <p>Access curated learning materials, workshops, and training sessions to boost your skills.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-bell"></i>
+        <h3>Event Communication & Notifications</h3>
+        <p>Stay updated with alumni meetups, seminars, and special events through instant notifications.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-handshake"></i>
+        <h3>Career Counselling & Guidance Booking</h3>
+        <p>Book one-on-one sessions with experts for career advice, mentorship, and professional guidance.</p>
+      </div>
+      
+      
+     
+    </div>
+
+  </section>
+
+  <section id="events" class="section" style="background-color: #fff; padding: 60px 0;">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 50px; color: #003366; position: relative; display: inline-block; left: 50%; transform: translateX(-50%);">
+        Upcoming Events
+        <span style="display: block; width: 80px; height: 4px; background: #ffcc00; margin: 10px auto 0; border-radius: 2px;"></span>
+      </h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; margin-bottom: 40px;">
+        <!-- Event Card 1 -->
+        <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Career Fair" style="width: 100%; height: 180px; object-fit: cover;">
+            <div style="position: absolute; top: 15px; right: 15px; background: #ff6600; color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">FEATURED</div>
+          </div>
+          <div style="padding: 25px;">
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+              <div style="background: #e6f2ff; width: 60px; height: 60px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                <span style="font-size: 18px; font-weight: 700; color: #005599;">15</span>
+                <span style="font-size: 12px; color: #666; text-transform: uppercase;">Mar</span>
+              </div>
+              <div>
+                <h3 style="margin: 0 0 5px 0; color: #003366;">Career Fair 2024</h3>
+                <p style="margin: 0; font-size: 14px; color: #666;"><i class="far fa-clock" style="margin-right: 5px;"></i> 10:00 AM - 4:00 PM</p>
+                <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;"><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> University Main Hall</p>
+              </div>
+            </div>
+            <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">Annual career fair featuring 75+ top employers from publishing, media, education, non-profit, and corporate sectors.</p>
+            <div style="background: #f8f9fa; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px;">
+              <p style="margin: 0 0 8px 0; font-size: 13px; color: #666;"><strong>Featured Employers:</strong></p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="background: #e6f2ff; color: #005599; font-size: 12px; padding: 4px 10px; border-radius: 30px;">National Geographic</span>
+                <span style="background: #e6f2ff; color: #005599; font-size: 12px; padding: 4px 10px; border-radius: 30px;">Penguin Random House</span>
+                <span style="background: #e6f2ff; color: #005599; font-size: 12px; padding: 4px 10px; border-radius: 30px;">Google Arts</span>
+              </div>
+            </div>
+            <button style="width: 100%; padding: 12px; background: #005599; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+              Register Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Event Card 2 -->
+        <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Networking" style="width: 100%; height: 180px; object-fit: cover;">
+          </div>
+          <div style="padding: 25px;">
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+              <div style="background: #fff5e6; width: 60px; height: 60px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                <span style="font-size: 18px; font-weight: 700; color: #e67e22;">22</span>
+                <span style="font-size: 12px; color: #666; text-transform: uppercase;">Mar</span>
+              </div>
+              <div>
+                <h3 style="margin: 0 0 5px 0; color: #003366;">Alumni Networking Night</h3>
+                <p style="margin: 0; font-size: 14px; color: #666;"><i class="far fa-clock" style="margin-right: 5px;"></i> 6:00 PM - 9:00 PM</p>
+                <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;"><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> Downtown Conference Center</p>
+              </div>
+            </div>
+            <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">Connect with 200+ successful alumni across industries. Includes keynote presentation by Dr. Amanda Foster, Senior Editor at National Geographic.</p>
+            <div style="background: #f8f9fa; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px;">
+              <p style="margin: 0 0 8px 0; font-size: 13px; color: #666;"><i class="fas fa-info-circle" style="margin-right: 5px; color: #e67e22;"></i> <strong>Dress Code:</strong> Business Professional</p>
+              <p style="margin: 0; font-size: 13px; color: #666;"><i class="fas fa-user-check" style="margin-right: 5px; color: #e67e22;"></i> <strong>RSVP Required</strong></p>
+            </div>
+            <button style="width: 100%; padding: 12px; background: #e67e22; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+              RSVP Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Event Card 3 -->
+        <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1522205408450-add114ad53fe?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Workshop" style="width: 100%; height: 180px; object-fit: cover;">
+          </div>
+          <div style="padding: 25px;">
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+              <div style="background: #e6f7ff; width: 60px; height: 60px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                <span style="font-size: 18px; font-weight: 700; color: #0099cc;">05</span>
+                <span style="font-size: 12px; color: #666; text-transform: uppercase;">Apr</span>
+              </div>
+              <div>
+                <h3 style="margin: 0 0 5px 0; color: #003366;">Resume & LinkedIn Workshop</h3>
+                <p style="margin: 0; font-size: 14px; color: #666;"><i class="far fa-clock" style="margin-right: 5px;"></i> 2:00 PM - 5:00 PM</p>
+                <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;"><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> Career Center Room 101</p>
+              </div>
+            </div>
+            <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">Comprehensive workshop covering ATS-optimized resume writing, LinkedIn profile enhancement, and personal branding strategies.</p>
+            <div style="background: #f8f9fa; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px;">
+              <p style="margin: 0 0 8px 0; font-size: 13px; color: #666;"><i class="fas fa-laptop" style="margin-right: 5px; color: #0099cc;"></i> <strong>Bring:</strong> Current resume and laptop</p>
+              <p style="margin: 0; font-size: 13px; color: #666;"><i class="fas fa-users" style="margin-right: 5px; color: #0099cc;"></i> <strong>Limited to 25 participants</strong></p>
+            </div>
+            <button style="width: 100%; padding: 12px; background: #0099cc; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+              Register Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="#" style="display: inline-flex; align-items: center; color: #005599; font-weight: 600; text-decoration: none; transition: color 0.3s;">
+          View All Events <i class="fas fa-arrow-right" style="margin-left: 8px; transition: transform 0.3s;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section">
+    <h2>Our Success in Numbers</h2>
+    <p class="text-center mb-5" style="max-width: 800px; margin-left: auto; margin-right: auto; color: #555;">
+      Join thousands of successful graduates who have launched rewarding careers with our comprehensive support system.
+    </p>
+    
+    <div class="success-stats">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(255, 102, 0, 0.1);">
+          <i class="fas fa-briefcase" style="color: #ff6600;"></i>
+        </div>
+        <div class="stat-number" style="color: #ff6600;">95%</div>
+        <div class="stat-label">Job Placement Rate</div>
+        <div class="stat-description">of our graduates secure employment within 6 months</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(0, 85, 153, 0.1);">
+          <i class="fas fa-money-bill-wave" style="color: #005599;"></i>
+        </div>
+        <div class="stat-number" style="color: #005599;">Rs.100K</div>
+        <div class="stat-label">Average Starting Salary</div>
+        <div class="stat-description">28% above national average for arts graduates</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(0, 51, 102, 0.1);">
+          <i class="fas fa-user-graduate" style="color: #003366;"></i>
+        </div>
+        <div class="stat-number" style="color: #003366;">2,500+</div>
+        <div class="stat-label">Graduates Placed</div>
+        <div class="stat-description">in top companies and organizations worldwide</div>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+          <div style="width: 50px; height: 50px; background: #e6f2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <i class="fas fa-quote-left" style="color: #005599;"></i>
+          </div>
+          <div>
+            <strong style="color: #003366;">Fathima Afra</strong><br>
+            <small style="color: #666;">English Literature '22 → Senior Content Manager at Sarasavi Publishers</small>
+          </div>
+        </div>
+        <p>"The career counseling program didn't just help me find a job—it helped me discover my passion for editorial strategy. Within 18 months, I was promoted to Senior Content Manager. The mentorship program was life-changing!"</p>
+        <div style="margin-top: 15px; font-size: 14px; color: #666;">
+          <strong>Salary Increase:</strong> 40% above initial offer after negotiation coaching
+        </div>
+      </div>
+      
+      <div class="testimonial">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+          <div style="width: 50px; height: 50px; background: #fff8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <i class="fas fa-quote-left" style="color: #ff6600;"></i>
+          </div>
+          <div>
+            <strong style="color: #003366;">Aravinda Perera</strong><br>
+            <small style="color: #666;">Political Science '20 → Senior Policy Advisor at Ministry of Foreign Affairs</small>
+          </div>
+        </div>
+        <p>"The career guidance I received at the Faculty of Arts was instrumental in shaping my diplomatic career. The university's strong alumni network helped me secure an internship at the Foreign Ministry, which eventually led to my current role in international relations."</p>
+        <div style="margin-top: 15px; font-size: 14px; color: #666;">
+          <strong>Career Path:</strong> Intern → Assistant Director → Senior Policy Advisor (3 years)
+        </div>
+      </div>
+      
+      <div class="testimonial">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+          <div style="width: 50px; height: 50px; background: #f0f8ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <i class="fas fa-quote-left" style="color: #003366;"></i>
+          </div>
+          <div>
+            <strong style="color: #003366;">Fathima Shihara</strong><br>
+            <small style="color: #666;">Philosophy '23 → UX Researcher at Google</small>
+          </div>
+        </div>
+        <p>"The career transition support was incredible. They helped me identify how my critical thinking skills from Philosophy translated to UX research. The skill development workshops in user research methods were the perfect bridge to tech."</p>
+        <div style="margin-top: 15px; font-size: 14px; color: #666;">
+          <strong>Transition Time:</strong> 4 months from graduation to Google offer
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+          <div style="width: 50px; height: 50px; background: #f8f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <i class="fas fa-quote-left" style="color: #663399;"></i>
+          </div>
+          <div>
+            <strong style="color: #003366;">Shazmina</strong><br>
+            <small style="color: #666;">Art History '20 → Museum Director at Metropolitan Arts Center</small>
+          </div>
+        </div>
+        <p>"Starting as a curatorial assistant through their job placement program, I've now become the youngest museum director in the city. The ongoing mentorship and leadership development opportunities were instrumental in my rapid advancement."</p>
+        <div style="margin-top: 15px; font-size: 14px; color: #666;">
+          <strong>Achievement:</strong> Youngest director in museum's 50-year history
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px; background: linear-gradient(135deg, #003366, #005599); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+      <h3 style="color: white; margin-bottom: 20px;">Join Our Success Stories</h3>
+      <p style="font-size: 18px; margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Ready to write your own success story? Our comprehensive career support program has helped thousands of Arts graduates launch meaningful careers.
+      </p>
+      <a class="welcome" href="welcome page.html">
+        Start Your Journey Today</a>
+	  
+      
+    </div>
+  </section>
+
+  <section id="alumni" class="section">
+    <h2>Alumni Spotlight</h2>
+    <div class="spotlight">
+      <div class="alumni-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4439/4439947.png" alt="Alumni Profile" onerror="this.src=''; this.style.display='none';">
+        <h4>Mr.Mohamed Aasik</h4>
+        <div class="position">Full Stack Developer, WSo2</div>
+        <p>Graduated in 2025 with a degree in Software Engineering. Now building scalable applications and delivering end-to-end software solutions as a Full Stack Developer at WSO2.</p>
+      </div>
+      <div class="alumni-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4T_STgC6nCeNGIfgrbVeiBXofDIoYLfm6UQ&s" alt="Alumni Profile" onerror="this.src=''; this.style.display='none';">
+        <h4> MIss. Fathima Afra</h4>
+        <div class="position">Tamil Professor, university of Jaffna</div>
+        <p>Graduated in Tamil Studies and now inspiring students by teaching, researching, and promoting Tamil language and literature.</p>
+      </div>
+      <div class="alumni-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4T_STgC6nCeNGIfgrbVeiBXofDIoYLfm6UQ&s" alt="Alumni Profile" onerror="this.src=''; this.style.display='none';">
+        <h4> Miss. 
+          Fathima Shihara</h4>
+        <div class="position">Corporate Communications Manager</div>
+        <p>English Literature graduate leading communications for a Fortune 500 company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://www.jfn.ac.lk/wp-content/uploads/2024/10/New-Entrance-2-scaled.jpg" alt="Graduation Ceremony" onerror="this.src=''; this.style.display='none';">
+      <img src="https://www.edu.jfn.ac.lk/wp-content/uploads/2022/06/handbook-2018_2019-1.jpg" alt="Networking Event" onerror="this.src=''; this.style.display='none';">
+      <img src="https://www.jfn.ac.lk/wp-content/uploads/2024/10/New-Entrance-5-scaled.jpg" alt="Career Workshop" onerror="this.src=''; this.style.display='none';">
+      <img src="https://www.jfn.ac.lk/wp-content/uploads/34th-Convocation-11.jpg" alt="Professional Seminar" onerror="this.src=''; this.style.display='none';">
+      <img src="https://adaderanaenglish.s3.amazonaws.com/1053283947jaffna5.jpg" alt="Career Fair" onerror="this.src=''; this.style.display='none';">
+      <img src="https://i.ytimg.com/vi/T7Up7MJZ8Ss/mqdefault.jpg" alt="Success Celebration" onerror="this.src=''; this.style.display='none';">
+    </div>
+  </section>
+
+  <section class="section video">
+    <h2>Program Overview</h2>
+    <iframe src="https://www.youtube.com/watch?v=nsDyjOsljC8" frameborder="0" allowfullscreen></iframe>
+  </section>
+
+  <section id="news" class="section" style="background: #f8f9fa; padding: 60px 0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="color: #003366; font-size: 2.2em; margin-bottom: 15px; position: relative; display: inline-block;">
+          Latest News & Resources
+          <span style="display: block; width: 60px; height: 4px; background: #ff6600; margin: 15px auto 0;"></span>
+        </h2>
+        <p style="color: #666; max-width: 700px; margin: 15px auto 0; line-height: 1.6;">
+          Stay updated with the latest career opportunities, success stories, and resources tailored for Arts graduates
+        </p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 50px;">
+        <!-- Main News Column -->
+        <div class="news-column">
+          <div class="news-grid">
+            <!-- Featured News Card -->
+            <div class="news-card featured">
+              <div class="news-tag" style="background: #ff6600;">FEATURED</div>
+              <div class="news-content">
+                <div class="news-meta">
+                  <span class="news-category" style="color: #ff6600;"><i class="fas fa-briefcase"></i> Career Development</span>
+                  <span class="news-date">February 28, 2024</span>
+                </div>
+                <h3>New Partnership with Tech Giants</h3>
+                <p>We're excited to announce strategic partnerships with leading tech companies to create specialized career tracks for Arts graduates entering the tech industry.</p>
+                <div class="news-highlight">
+                  <i class="fas fa-bullseye" style="color: #ff6600;"></i>
+                  <span>200+ new tech positions available exclusively to our graduates</span>
+                </div>
+                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <!-- Regular News Cards -->
+            <div class="news-card">
+              <div class="news-content">
+                <div class="news-meta">
+                  <span class="news-category" style="color: #005599;"><i class="fas fa-chart-line"></i> Program Success</span>
+                  <span class="news-date">February 20, 2024</span>
+                </div>
+                <h3>Record-Breaking 95% Job Placement Rate</h3>
+                <p>Our program has achieved a remarkable 95% job placement rate for 2023 graduates, significantly exceeding the national average.</p>
+                <div class="news-stats">
+                  <span><i class="fas fa-clock"></i> 3.2 months avg. to employment</span>
+                  <span><i class="fas fa-chart-pie"></i> 28% above avg. salary</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="news-card">
+              <div class="news-content">
+                <div class="news-meta">
+                  <span class="news-category" style="color: #663399;"><i class="fas fa-users"></i> Program Enhancement</span>
+                  <span class="news-date">February 15, 2024</span>
+                </div>
+                <h3>Expanded Mentorship Program Launch</h3>
+                <p>Introducing our enhanced mentorship program featuring 150+ industry leaders with new virtual reality networking experiences.</p>
+                <div class="news-tags">
+                  <span>AI Matching</span>
+                  <span>VR Networking</span>
+                  <span>Industry Tracks</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div style="text-align: center; margin-top: 30px;">
+            <a href="#" class="view-all-btn">View All News <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <!-- Resources Box -->
+          <div class="sidebar-box">
+            <div class="sidebar-header">
+              <i class="fas fa-file-download"></i>
+              <h4>Career Resources</h4>
+            </div>
+            <ul class="resource-list">
+              <li>
+                <i class="fas fa-file-pdf"></i>
+                <div>
+                  <a href="#">Resume Templates</a>
+                  <span>For Arts Majors</span>
+                </div>
+              </li>
+              <li>
+                <i class="fas fa-file-pdf"></i>
+                <div>
+                  <a href="#">Interview Guide</a>
+                  <span>50 Common Questions</span>
+                </div>
+              </li>
+              <li>
+                <i class="fas fa-file-pdf"></i>
+                <div>
+                  <a href="#">Salary Guide</a>
+                  <span>Negotiation Strategies</span>
+                </div>
+              </li>
+              <li>
+                <i class="fas fa-file-pdf"></i>
+                <div>
+                  <a href="#">LinkedIn Guide</a>
+                  <span>Optimization Checklist</span>
+                </div>
+              </li>
+            </ul>
+            <a href="#" class="download-all">
+              <i class="fas fa-download"></i> Download All Resources
+            </a>
+          </div>
+          
+          <!-- Events Box -->
+          <div class="sidebar-box" style="background: linear-gradient(135deg, #e6f2ff, #f0f7ff);">
+            <div class="sidebar-header">
+              <i class="far fa-calendar-alt"></i>
+              <h4>Upcoming Events</h4>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">TODAY</span>
+                <span class="event-time">10:00 AM</span>
+              </div>
+              <div class="event-details">
+                <h5>Coffee & Careers</h5>
+                <p>Informal networking in Student Center</p>
+                <a href="#" class="event-link">Join Now <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-day">THU</span>
+                <span class="event-time">2:00 PM</span>
+              </div>
+              <div class="event-details">
+                <h5>Resume Workshop</h5>
+                <p>With industry professionals</p>
+                <a href="#" class="event-link">Register <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="view-all-events">
+              <a href="#">View All Events <i class="fas fa-calendar"></i></a>
+            </div>
+          </div>
+          
+          <!-- Quick Links -->
+          <div class="quick-links">
+            <h5>Quick Links</h5>
+            <div class="link-buttons">
+              <a href="#" class="link-btn"><i class="fas fa-user-graduate"></i> Career Portal</a>
+              <a href="#" class="link-btn"><i class="fas fa-handshake"></i> Mentorship</a>
+              <a href="#" class="link-btn"><i class="fas fa-briefcase"></i> Job Board</a>
+              <a href="#" class="link-btn"><i class="fas fa-calendar-check"></i> Events</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <style>
+      /* News Grid Layout */
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      
+      /* News Cards */
+      .news-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+      }
+      
+      .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      }
+      
+      .news-card.featured {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .news-tag {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #ff6600;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        z-index: 2;
+      }
+      
+      .news-content {
+        padding: 25px;
+      }
+      
+      .news-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 13px;
+      }
+      
+      .news-category {
+        font-weight: 600;
+      }
+      
+      .news-date {
+        color: #666;
+      }
+      
+      .news-card h3 {
+        color: #003366;
+        margin: 0 0 15px;
+        font-size: 1.3em;
+        line-height: 1.4;
+      }
+      
+      .news-card p {
+        color: #555;
+        margin: 0 0 15px;
+        line-height: 1.6;
+      }
+      
+      .news-highlight {
+        background: #f8f9fa;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #444;
+      }
+      
+      .news-stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #666;
+      }
+      
+      .news-stats span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      
+      .news-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+      }
+      
+      .news-tags span {
+        background: #f0f4f8;
+        color: #486581;
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+      }
+      
+      .read-more {
+        color: #005599;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+      }
+      
+      .read-more:hover {
+        color: #003366;
+        gap: 8px;
+      }
+      
+      .view-all-btn {
+        display: inline-block;
+        background: #005599;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid #005599;
+      }
+      
+      .view-all-btn:hover {
+        background: transparent;
+        color: #005599;
+      }
+      
+      /* Sidebar Styles */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+      
+      .sidebar-box {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      }
+      
+      .sidebar-header {
+        padding: 18px 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .sidebar-header i {
+        color: #005599;
+        font-size: 18px;
+      }
+      
+      .sidebar-header h4 {
+        margin: 0;
+        color: #003366;
+        font-size: 16px;
+      }
+      
+      .resource-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      
+      .resource-list li {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: background 0.2s ease;
+      }
+      
+      .resource-list li:last-child {
+        border-bottom: none;
+      }
+      
+      .resource-list li:hover {
+        background: #f8f9fa;
+      }
+      
+      .resource-list i {
+        color: #ff6600;
+        font-size: 18px;
+        min-width: 20px;
+      }
+      
+      .resource-list a {
+        color: #003366;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 3px;
+      }
+      
+      .resource-list span {
+        display: block;
+        color: #666;
+        font-size: 12px;
+      }
+      
+      .download-all {
+        display: block;
+        padding: 12px 20px;
+        background: #f0f4f8;
+        color: #005599;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+      
+      .download-all:hover {
+        background: #e0e8f0;
+      }
+      
+      .download-all i {
+        margin-right: 8px;
+      }
+      
+      /* Events */
+      .event-item {
+        padding: 15px 20px;
+        display: flex;
+        gap: 15px;
+        border-bottom: 1px solid #e0e8f0;
+      }
+      
+      .event-item:last-child {
+        border-bottom: none;
+      }
+      
+      .event-date {
+        text-align: center;
+        min-width: 60px;
+      }
+      
+      .event-day {
+        display: block;
+        font-weight: 700;
+        color: #005599;
+        font-size: 12px;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      
+      .event-time {
+        display: block;
+        background: #e6f0ff;
+        color: #005599;
+        padding: 3px 8px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      
+      .event-details h5 {
+        margin: 0 0 5px;
+        color: #003366;
+        font-size: 15px;
+      }
+      
+      .event-details p {
+        margin: 0 0 10px;
+        color: #666;
+        font-size: 13px;
+      }
+      
+      .event-link {
+        color: #005599;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      
+      .event-link i {
+        font-size: 10px;
+        transition: transform 0.3s ease;
+      }
+      
+      .event-link:hover i {
+        transform: translateX(3px);
+      }
+      
+      .view-all-events {
+        text-align: center;
+        padding: 12px;
+        border-top: 1px solid #e0e8f0;
+      }
+      
+      .view-all-events a {
+        color: #005599;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      
+      .view-all-events i {
+        font-size: 14px;
+      }
+      
+      /* Quick Links */
+      .quick-links {
+        padding: 20px;
+      }
+      
+      .quick-links h5 {
+        color: #003366;
+        margin: 0 0 15px;
+        font-size: 16px;
+      }
+      
+      .link-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      
+      .link-btn {
+        background: white;
+        border: 1px solid #e0e8f0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        color: #003366;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+      
+      .link-btn i {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: #005599;
+      }
+      
+      .link-btn:hover {
+        background: #f0f7ff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .sidebar {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        
+        .sidebar-box {
+          flex: 1 1 300px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .link-buttons {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+            <div class="events-container">
+              <div class="event-card">
+                <div class="event-date-badge">TOMORROW</div>
+                <div class="event-time">3:00 PM</div>
+                <div class="event-details">
+                  <h4>Tech Industry Panel</h4>
+                  <p>Virtual event with Google, Microsoft reps</p>
+                  <a href="#" class="event-cta">Join Event <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+              
+              <div class="event-card">
+                <div class="event-date-badge friday">FRIDAY</div>
+                <div class="event-time">1:00 - 4:00 PM</div>
+                <div class="event-details">
+                  <h4>Resume Review Drop-in</h4>
+                  <p>Career Center, Room 205</p>
+                  <a href="#" class="event-cta">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+            
+            <style>
+              .events-container {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                margin: 20px 0;
+              }
+              
+              .event-card {
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                overflow: hidden;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+              }
+              
+              .event-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+              }
+              
+              .event-date-badge {
+                background: #005599;
+                color: white;
+                padding: 6px 15px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                display: inline-block;
+                border-radius: 0 0 8px 0;
+              }
+              
+              .event-date-badge.friday {
+                background: #663399;
+              }
+              
+              .event-time {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                background: rgba(0,85,153,0.1);
+                color: #005599;
+                padding: 4px 10px;
+                border-radius: 15px;
+                font-size: 12px;
+                font-weight: 600;
+              }
+              
+              .event-details {
+                padding: 20px;
+                position: relative;
+                padding-top: 40px;
+              }
+              
+              .event-details h4 {
+                margin: 0 0 8px;
+                color: #003366;
+                font-size: 16px;
+              }
+              
+              .event-details p {
+                margin: 0 0 15px;
+                color: #666;
+                font-size: 14px;
+                line-height: 1.5;
+              }
+              
+              .event-cta {
+                display: inline-flex;
+                align-items: center;
+                color: #005599;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 13px;
+                transition: all 0.3s ease;
+              }
+              
+              .event-cta i {
+                font-size: 10px;
+                margin-left: 5px;
+                transition: transform 0.3s ease;
+              }
+              
+              .event-cta:hover {
+                color: #003366;
+              }
+              
+              .event-cta:hover i {
+                transform: translateX(3px);
+              }
+              
+              @media (max-width: 768px) {
+                .events-container {
+                  gap: 15px;
+                }
+                
+                .event-card {
+                  margin: 0 10px;
+                }
+              }
+            </style>
+          </div>
+        </div>
+        
+        <div style="background: #fff8f0; padding: 20px; border-radius: 10px;">
+          <h4 style="color: #ff6600; margin-bottom: 15px;"><i class="fas fa-lightbulb" style="margin-right: 8px;"></i>Career Tips</h4>
+          <div style="font-size: 14px; line-height: 1.6;">
+            <p style="margin-bottom: 12px;"><strong>Tip of the Week:</strong> Use the STAR method (Situation, Task, Action, Result) to structure your interview responses for behavioral questions.</p>
+            <p style="margin-bottom: 12px;"><strong>Industry Insight:</strong> Content marketing roles are growing 30% faster than traditional marketing positions.</p>
+            <p style="margin: 0;"><strong>Networking Tip:</strong> Follow up within 24 hours after meeting someone new with a personalized LinkedIn message.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+ 
+  </section>
+  
+  <section id="contact" class="section" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 80px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <h2 style="color: #003366; font-size: 2.5rem; margin-bottom: 15px; position: relative; display: inline-block;">
+          Get In Touch
+          <span style="display: block; width: 80px; height: 4px; background: #ffcc00; margin: 15px auto 0; border-radius: 2px;"></span>
+        </h2>
+        <p style="color: #6c757d; max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; line-height: 1.6;">
+          Have questions or need assistance? Reach out to us through the form or contact information below. Our team is here to help you with any inquiries.
+        </p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+        <!-- Contact Form -->
+        <div style="padding: 50px;">
+          <h3 style="color: #005599; font-size: 1.75rem; margin-bottom: 30px; position: relative; padding-bottom: 15px;">
+            Send Us a Message
+            <span style="position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: #ffcc00; border-radius: 2px;"></span>
+          </h3>
+          
+          <form id="contactForm" style="display: grid; gap: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div class="form-group">
+                <label for="name" style="display: block; margin-bottom: 8px; color: #495057; font-weight: 500; font-size: 0.95rem;">Your Name</label>
+                <input type="text" id="name" name="name" required 
+                       style="width: 100%; padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 8px; 
+                              font-size: 1rem; transition: all 0.3s ease; background: #f8f9fa;"
+                       onfocus="this.style.borderColor='#005599'; this.style.boxShadow='0 0 0 0.2rem rgba(0,86,179,0.1)';"
+                       onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';">
+              </div>
+              <div class="form-group">
+                <label for="email" style="display: block; margin-bottom: 8px; color: #495057; font-weight: 500; font-size: 0.95rem;">Email Address</label>
+                <input type="email" id="email" name="email" required 
+                       style="width: 100%; padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 8px; 
+                              font-size: 1rem; transition: all 0.3s ease; background: #f8f9fa;"
+                       onfocus="this.style.borderColor='#005599'; this.style.boxShadow='0 0 0 0.2rem rgba(0,86,179,0.1)';"
+                       onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="subject" style="display: block; margin-bottom: 8px; color: #495057; font-weight: 500; font-size: 0.95rem;">Subject</label>
+              <input type="text" id="subject" name="subject" required 
+                     style="width: 100%; padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 8px; 
+                            font-size: 1rem; transition: all 0.3s ease; background: #f8f9fa;"
+                     onfocus="this.style.borderColor='#005599'; this.style.boxShadow='0 0 0 0.2rem rgba(0,86,179,0.1)';"
+                     onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';">
+            </div>
+            
+            <div class="form-group">
+              <label for="message" style="display: block; margin-bottom: 8px; color: #495057; font-weight: 500; font-size: 0.95rem;">Your Message</label>
+              <textarea id="message" name="message" rows="5" required 
+                        style="width: 100%; padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 8px; 
+                               font-size: 1rem; resize: vertical; min-height: 150px; transition: all 0.3s ease; background: #f8f9fa;"
+                        onfocus="this.style.borderColor='#005599'; this.style.boxShadow='0 0 0 0.2rem rgba(0,86,179,0.1)';"
+                        onblur="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none';"></textarea>
+            </div>
+            
+            <button type="submit" 
+                    style="background: linear-gradient(135deg, #0056b3 0%, #003d82 100%); 
+                           color: white; border: none; padding: 14px 30px; border-radius: 8px; 
+                           font-size: 1rem; font-weight: 600; cursor: pointer; 
+                           transition: all 0.3s ease; width: fit-content; display: flex; 
+                           align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(0,86,179,0.2);"
+                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,86,179,0.3)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,86,179,0.2)';">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+        
+        <!-- Contact Information -->
+        <div style="background: linear-gradient(135deg, #003366 0%, #001a33 100%); color: white; padding: 50px 40px; position: relative; overflow: hidden;">
+          <div style="position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;">
+            <h3 style="color: white; font-size: 1.75rem; margin-bottom: 30px; position: relative; padding-bottom: 15px;">
+              Contact Information
+              <span style="position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: #ffcc00; border-radius: 2px;"></span>
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 30px; margin-bottom: 30px;">
+              <div class="contact-info-item" style="display: flex; gap: 15px;">
+                <div style="flex-shrink: 0; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffcc00; font-size: 1.2rem;">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <h4 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 1.1rem;">Our Location</h4>
+                  <p style="margin: 0; line-height: 1.6; color: rgba(255, 255, 255, 0.9);">
+                    Faculty of Arts Building<br>University of Jaffna<br>Thirunelvely, Jaffna<br>Sri Lanka
+                  </p>
+                </div>
+              </div>
+              
+              <div class="contact-info-item" style="display: flex; gap: 15px;">
+                <div style="flex-shrink: 0; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffcc00; font-size: 1.2rem;">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <h4 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 1.1rem;">Email Us</h4>
+                  <p style="margin: 0 0 8px 0;">
+                    <a href="mailto:arts.career@jfn.ac.lk" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 8px;">
+                      <i class="fas fa-inbox"></i> arts.career@jfn.ac.lk
+                    </a>
+                  </p>
+                  <p style="margin: 0;">
+                    <a href="mailto:alumni.arts@jfn.ac.lk" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 8px;">
+                      <i class="fas fa-graduation-cap"></i> alumni.arts@jfn.ac.lk
+                    </a>
+                  </p>
+                </div>
+              </div>
+              
+              <div class="contact-info-item" style="display: flex; gap: 15px;">
+                <div style="flex-shrink: 0; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffcc00; font-size: 1.2rem;">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div>
+                  <h4 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 1.1rem;">Call Us</h4>
+                  <p style="margin: 0 0 8px 0;">
+                    <a href="tel:+94212218101" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 8px;">
+                      <i class="fas fa-phone"></i> +94 21 221 8101
+                    </a>
+                  </p>
+                  <p style="margin: 0;">
+                    <a href="tel:+94771234567" style="color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 8px;">
+                      <i class="fas fa-mobile-alt"></i> +94 77 123 4567 (Hotline)
+                    </a>
+                  </p>
+                </div>
+              </div>
+              
+              <div class="contact-info-item" style="display: flex; gap: 15px; margin-top: 10px;">
+                <div style="flex-shrink: 0; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ffcc00; font-size: 1.2rem;">
+                  <i class="far fa-clock"></i>
+                </div>
+                <div>
+                  <h4 style="color: #ffcc00; margin: 0 0 8px 0; font-size: 1.1rem;">Office Hours</h4>
+                  <p style="margin: 0 0 8px 0; color: rgba(255, 255, 255, 0.9);"><strong>Monday - Friday:</strong> 8:30 AM - 4:15 PM</p>
+                  <p style="margin: 0; color: rgba(255, 255, 255, 0.9);"><strong>Saturday & Sunday:</strong> Closed</p>
+                </div>
+              </div>
+            </div>
+            
+            <div style="margin-top: auto;">
+              <h4 style="color: #ffcc00; margin-bottom: 15px; font-size: 1.1rem;">Follow Us</h4>
+              <div style="display: flex; gap: 15px;">
+                <a href="#" style="color: white; font-size: 1.1rem; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" 
+                   onmouseover="this.style.background='#3b5998'; this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(0)'">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" style="color: white; font-size: 1.1rem; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#1DA1F2'; this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(0)'">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" style="color: white; font-size: 1.1rem; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#0077B5'; this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(0)'">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" style="color: white; font-size: 1.1rem; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#FF0000'; this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(0)'">
+                  <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" style="color: white; font-size: 1.1rem; width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#E1306C'; this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='translateY(0)'">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Decorative Elements -->
+          <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255, 204, 0, 0.05); border-radius: 50%;"></div>
+          <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(255, 204, 0, 0.03); border-radius: 50%;"></div>
+        </div>
+      </div>
+      
+      <!-- Map Section -->
+      <div style="margin-top: 60px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.238411082149!2d80.01991411478438!3d9.66855519305409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3afe53f7f9f1f1c5%3A0xbb2bbf5f9c8c8c8c!2sUniversity%20of%20Jaffna!5e0!3m2!1sen!2slk!4v1660000000000!5m2!1sen!2slk" 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+            allowfullscreen="" 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Information</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Faculty of Arts Building<br>University of Jaffna</p>
+        <p><i class="fas fa-phone"></i> +94 21 221 8101</p>
+        <p><i class="fas fa-envelope"></i> career.aid@university.edu</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <p><a href="#services">Our Services</a></p>
+        <p><a href="#events">Upcoming Events</a></p>
+        <p><a href="#alumni">Alumni Network</a></p>
+        <p><a href="#contact">Contact Us</a></p>
+      </div>
+      <div class="footer-section">
+        <h4>Office Hours</h4>
+        <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+        <p>Saturday: 10:00 AM - 2:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+    
+    <div class="social-links">
+      <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    
+    <p>&copy; 2025 Faculty of Arts - Pass Out Student Management & Career Aid. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // Remove active class from all nav links
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+          link.classList.remove('active');
+        });
+        
+        // Add active class to clicked link
+        this.classList.add('active');
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add animation on scroll
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.feature, .testimonial, .alumni-card, .news-item');
+      
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.style.opacity = '1';
+          element.style.transform = 'translateY(0)';
+        }
+      });
+    }
+
+    // Initialize animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.feature, .testimonial, .alumni-card, .news-item');
+      elements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      });
+      
+      // Initial check for elements in viewport
+      animateOnScroll();
+      
+      // Add scroll event listener
+      window.addEventListener('scroll', animateOnScroll);
+    });
+  </script>
+  </body>
+</html>
